@@ -21,7 +21,7 @@ Frut is a statically-typed language with the following key features:
 
 ## Example
 
-```rust
+```frut
 // Function definition
 func add(a: int, b: int): int {
     return a + b;
