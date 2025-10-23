@@ -14,7 +14,6 @@ Welcome to the Frut language documentation!
 
 Frut is a statically-typed language with the following key features:
 
-- Static typing with type inference
 - Support for basic data types: `int`, `double`, `bool`, `string`
 - Control flow constructs: `if/elif/else`, `while` loops
 - Function declarations with explicit return types
