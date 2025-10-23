@@ -1,0 +1,1 @@
+yeah, print(string), println(string) and input(string) in `frut_interp`
