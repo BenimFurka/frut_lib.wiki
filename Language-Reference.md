@@ -21,6 +21,17 @@ var x: int = 12345;
 var z: string = "hi";
 ```
 
+### Imports and Modules
+
+Import standard library modules using dot-separated paths. Use `*` to bring all exported items into scope:
+
+```frut
+import std.io.*;
+import std.math.*;
+```
+
+Terminate import statements with `;`.
+
 ## Data Types
 
 ### Primitive Types
@@ -35,6 +46,22 @@ var z: string = "hi";
 var x: int = 42;
 var y: double = x as double;
 var s: string = x as string;
+```
+
+### Custom Types
+
+Define record-like types with named fields, construct via literal syntax, and access fields with dot notation:
+
+```frut
+import std.io.*;
+
+type Example {
+    x: int;
+    y: int;
+}
+
+var e: Example = Example { x: 1, y: 2 };
+println("e.x = " + e.x);
 ```
 
 ## Operators
@@ -75,6 +102,8 @@ if x > 0 {
 
 ### While Loop
 ```frut
+import std.io.*;
+
 var i: int = 0;
 while i < 5 {
     println(i);
@@ -92,6 +121,8 @@ func add(a: int, b: int): int {
 ```
 
 ```frut
+import std.io.*;
+
 func greet(name: string): void {
     println("Hello, " + name);
 }
@@ -100,4 +131,27 @@ func greet(name: string): void {
 ### Function Calls
 ```frut
 var result: int = add(5, 3);  // result = 8
+```
+
+## Extensions (Methods on types)
+
+You can extend types with methods and associated functions using `ext` blocks. Methods explicitly take `self` as the first parameter:
+
+```frut
+import std.io.*;
+
+type Example { x: int; y: int; }
+
+ext Example {
+    func display(self: Example) {
+        println("Example { x: " + self.x + ", y: " + self.y + " }");
+    }
+
+    func create(x: int, y: int): Example {
+        return Example { x, y };
+    }
+}
+
+var ex: Example = Example.create(1, 2);
+ex.display();
 ```

@@ -43,6 +43,8 @@ x = "hello";        // Error: Type mismatch
 
 ### Function Calls
 ```frut
+import std.io.*;
+
 func greet(name: string): void {
     println("Hello, " + name);
 }
@@ -60,3 +62,40 @@ func bad(): int {
     return "oops";  // Error: Expected int, found string
 }
 ```
+
+## Types
+
+You can define types with named fields and construct them via literal syntax:
+
+```frut
+import std.io.*;
+
+type Example {
+    x: int;
+    y: int;
+}
+
+var e: Example = Example { x: 1, y: 2 };
+println(e.x);
+```
+
+Field access uses dot notation (`e.x`). See more examples in the [Language Reference](./Language-Reference.md#custom-types).
+
+## Extensions
+
+Extend types with methods and associated functions using `ext` blocks. Methods take `self` explicitly:
+
+```frut
+import std.io.*;
+
+ext Example {
+    func display(self: Example) {
+        println("Example { x: " + self.x + ", y: " + self.y + " }");
+    }
+}
+
+var e: Example = Example { x: 1, y: 2 };
+e.display();
+```
+
+For full syntax, see [Language Reference](./Language-Reference.md#extensions-methods-on-types).

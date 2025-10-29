@@ -16,6 +16,8 @@ Create a new file named `hello.ft`:
 
 ```frut
 // hello.ft
+import std.io.*;
+
 println("Hello, Frut!");
 
 var name: string = "World";

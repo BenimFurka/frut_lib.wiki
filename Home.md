@@ -8,7 +8,12 @@ Welcome to the Frut language documentation!
 - [Language Reference](./Language-Reference.md) - Complete syntax and language features
 - [Type System](./Type-System.md) - Understanding Frut's type system
 - [Standard Library](./Standard-Library.md) - Built-in functions and types
-#- lol no
+
+## Crates
+
+- frut_lib (core library): https://crates.io/crates/frut_lib
+- frut_interp (interpreter CLI): https://crates.io/crates/frut_interp
+- frut_std (standard library): https://crates.io/crates/frut_std
 
 ## Overview
 
@@ -21,6 +26,8 @@ Frut is a statically-typed language with the following key features:
 ## Example
 
 ```frut
+import std.io.*;
+
 // Function definition
 func add(a: int, b: int): int {
     return a + b;
