@@ -48,6 +48,13 @@ var y: double = x as double;
 var s: string = x as string;
 ```
 
+### String Interpolation
+```frut
+var name: string = "Alice";
+var age: int = 30;
+println("Name: ${name}, Age: ${age}");
+```
+
 ### Custom Types
 
 Define record-like types with named fields, construct via literal syntax, and access fields with dot notation:
@@ -91,6 +98,8 @@ println("e.x = " + e.x);
 
 ### If-Else
 ```frut
+import std.io.*;
+
 if x > 0 {
     println("Positive");
 } elif x < 0 {

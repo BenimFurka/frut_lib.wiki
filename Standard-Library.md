@@ -5,17 +5,7 @@ The standard library is provided by the `frut_std` crate and used by the interpr
 - Crate: https://crates.io/crates/frut_std
 - Source: `frut_std/src/lib.rs`
 
-> Note: The standard library is under active development. Primitive methods are experimental and may not fully work yet.
-
-## Built-ins
-
-Available globally once registered by the runtime:
-
-- `print(string): void`
-- `println(string): void`
-- `input(string): string`  // prompts and returns a line without trailing newline
-
-These are also re-exported via `std.io`.
+> Note: The standard library is under active development.
 
 ## Modules
 
@@ -34,24 +24,22 @@ import std.math.*;
 
 ### `std.math`
 
-- `abs_i(int): int`
-- `abs_d(double): double`
 - `min_i(int, int): int`
 - `min_d(double, double): double`
 - `max_i(int, int): int`
 - `max_d(double, double): double`
-
-## Primitive methods (experimental)
-
-Methods dispatched on primitive values at runtime:
-
-- `string.len(): int`
-- `string.contains(string): bool`
-- `int.abs(): int`
-- `double.abs(): double`
-- `bool.to_int(): int`
-
-> Experimental. Some primitive methods may not work in all contexts yet.
+- `clamp_i(int, int, int): int`
+- `clamp_d(double, double, double): double`
+- `pi(): double`
+- `factorial(int): int`
+- `sqrt(double): double`
+- `sin(double): double`
+- `cos(double): double`
+- `tan(double): double`
+- `asin(double): double`
+- `acos(double): double`
+- `atan(double): double`
+- `atan2(double, double): double`
 
 ## Using with the interpreter
 
