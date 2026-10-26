@@ -7,7 +7,7 @@ Welcome to the Frut language documentation!
 - [Quick Start Guide](./Quick-Start.md) - Get up and running with Frut
 - [Language Reference](./Language-Reference.md) - Complete syntax and language features
 - [Type System](./Type-System.md) - Understanding Frut's type system
-- [Standard Library](./Standard-Library.md) - Built-in functions and types
+- [Standard Library](./Standard-Library.md) - Built-in modules and their API
 
 ## Crates
 
@@ -17,11 +17,23 @@ Welcome to the Frut language documentation!
 
 ## Overview
 
-Frut is a statically-typed language with the following key features:
+Frut is a statically-typed language. `frut_lib` provides the whole front end
+(lexer, parser, AST, import resolver, semantic analyzer, type system) plus a
+runtime value model and native-function registry; a backend such as
+`frut_interp` executes the analyzed program.
 
-- Support for basic data types: `int`, `double`, `bool`, `string`
-- Control flow constructs: `if/elif/else`, `while` loops
-- Function declarations with explicit return types
+Key features:
+
+- Primitive types: `int`, `double`, `bool`, `string`, `bytes`, `void`
+- Fixed-length arrays: `[T; N]`, with literals `[a, b, c]` and indexing `arr[i]`
+- Control flow: `if / elif / else`, `while`, `break`, and exhaustive `match`
+- Functions with optional return type (defaults to `void`) and generics
+- Custom `type` records, `enum` (with payloads), and `interface`s
+- `ext` blocks for methods/associated functions, including interface impls
+- Generic types, enums, functions and methods with type inference
+- String interpolation (`"${expr}"`)
+- Multi-file modules with `import` resolution
+- `foreign func` declarations bound to host natives
 
 ## Example
 
@@ -33,9 +45,9 @@ func add(a: int, b: int): int {
     return a + b;
 }
 
-// Variable declarations
-var x: int = 10;
-var y: int = 20;
+// Variable declarations (the type is inferred when omitted)
+var x = 10;
+var y = 20;
 
 // Conditionals
 if x > y {
@@ -44,6 +56,6 @@ if x > y {
     println("y is greater than or equal to x");
 }
 
-// Function call
-println("Sum: " + add(x, y) as string);
+// Function call and string interpolation
+println("Sum: ${add(x, y)}");
 ```
